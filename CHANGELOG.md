@@ -1,5 +1,66 @@
 # Changelog
 
+## [4.0.0](https://github.com/twada/espurify/compare/v3.3.0...v4.0.0) (2026-12-18)
+
+
+### ⚠ BREAKING CHANGES
+
+* We stopped providing prebuilt bundle for browsers. Please build your own by your bundler. We also dropped bower support. Please use npm instead.
+
+### Features
+
+* change default `ecmaVersion` to ES2025 ([eef4b21](https://github.com/twada/espurify/commit/eef4b2132663035d6c2250285813d4a06d2e1e80))
+* change default ecmaVersion to ES2025 ([133e8de](https://github.com/twada/espurify/commit/133e8dee508535d11464327a1b5448d7cfd47e13))
+* ecmaVersion option to make cloned ast conform to estree spec ([199a3dd](https://github.com/twada/espurify/commit/199a3dd27458cde6370c0bf618860908f3afbb1c))
+* **espurify:** `clone` method does not needed any more since `customize` function comes in ([d5e39e4](https://github.com/twada/espurify/commit/d5e39e4c2b90d83706736424de081a33e9dcae06))
+* **espurify:** consolidate ponyfills into core-js ([2419585](https://github.com/twada/espurify/commit/241958538a0dd952e8955e3d10829e731227789f))
+* **espurify:** define `customize` method to make special function to make clone much more faster ([3f14979](https://github.com/twada/espurify/commit/3f14979aa7aa1b3c2171f12c8278ccde9d88e42b))
+* **espurify:** define clone method to make `espurify` function backward-compatible ([1b24888](https://github.com/twada/espurify/commit/1b24888dc7b7814e2e410285c3baec9a0cde8f42))
+* **espurify:** expose `cloneWithWhitelist` to deal with non-standard AST trees ([2d5b83f](https://github.com/twada/espurify/commit/2d5b83f4c42f53d0d9f397e0f23359b5bed7c213))
+* **espurify:** formalize `delegate` in YieldExpression ([8ef733e](https://github.com/twada/espurify/commit/8ef733edf15b49958265c1a866dd57802eda07c2))
+* **espurify:** prepend `type` to whitelist if it does not exist ([af94131](https://github.com/twada/espurify/commit/af9413158f12af40cdbadf155c83ec681b3f60cb))
+* **espurify:** support ES2017 types and properties ([c66d13e](https://github.com/twada/espurify/commit/c66d13e0ca7cfdf471314dad637218cc6d7a04a1))
+* **espurify:** support ES2018 (for-await-of) ([01bb275](https://github.com/twada/espurify/commit/01bb275c8d3348d5474c12bab2f5ee431667c92f))
+* **espurify:** switch to The ESTree Spec to support ES6 ([b9ca486](https://github.com/twada/espurify/commit/b9ca486ed94f149e1f957ff7890899f171add03b))
+* introduce `espurify.purifyAst` as an alias of default function ([fa303be](https://github.com/twada/espurify/commit/fa303beae41d534e562706457775e60aad16c272))
+* introduce `espurify.purifyAst` as an alias of default function ([ae8aa82](https://github.com/twada/espurify/commit/ae8aa825fdef82a1d4602c2137e16db5ea8913ce))
+* provide ecmaVersion option to make cloned AST conform to each annual estree spec ([5cae321](https://github.com/twada/espurify/commit/5cae321b3d0e3f6e760029841442c9e000bb8ffb))
+* set default ecmaVersion to 2022 ([0beb16d](https://github.com/twada/espurify/commit/0beb16dcb9bd04b7073f7a2550e31c4f084f67f0))
+* support BigInt literals ([610b2d7](https://github.com/twada/espurify/commit/610b2d74af57b57ebb8573d91b11e65b232a71c5))
+* support ChainExpression ([5a3f31c](https://github.com/twada/espurify/commit/5a3f31c9cb816c10659b2de862d63621c5e4f0e5))
+* support ES2022 ([f80cfb6](https://github.com/twada/espurify/commit/f80cfb6f2cc0a44ea4d971312bb52ce449b4c070))
+* support ES2023 and ES2024 ([a03f0b2](https://github.com/twada/espurify/commit/a03f0b2e93c3623010c05e609d7d002e4e877a93))
+* support ES2025 ([9e28acb](https://github.com/twada/espurify/commit/9e28acb393ae0e80900b7a373011b6b244e670a7))
+* support ES2026 and ES2027 ([#44](https://github.com/twada/espurify/issues/44)) ([334fb86](https://github.com/twada/espurify/commit/334fb8605a4dd847a520636c9fb82660859116b9))
+* support exported property of ExportAllDeclaration ([849ab3d](https://github.com/twada/espurify/commit/849ab3d4098bbcc22a4d194b2bfe2ba75babf380))
+* support ImportExpression ([ca34a9b](https://github.com/twada/espurify/commit/ca34a9b56b77bd257c66250811437161e3e5ae35))
+
+
+### Bug Fixes
+
+* avoid concatenating `undefined` array ([15d661f](https://github.com/twada/espurify/commit/15d661fe6a4e71067db2ad06426a450d06e72185))
+* **espurify:** avoid cloning private (maybe recursive) props ([501b12b](https://github.com/twada/espurify/commit/501b12bf86816ded4f5183a075a9d08da0ef22bf))
+* **espurify:** fix property order of ConditionalExpression ([01c13ad](https://github.com/twada/espurify/commit/01c13adac4ab304c9e5a50bc9bd16f60ad2e872b))
+* skip circular references to avoid infinite loop ([adc34d7](https://github.com/twada/espurify/commit/adc34d7abf35cbc275bbe1240d42ae925588f62e)), closes [#9](https://github.com/twada/espurify/issues/9)
+
+
+### Performance Improvements
+
+* **espurify:** avoid unnecessary array concatenation ([7ddcc84](https://github.com/twada/espurify/commit/7ddcc8430cefd7235923cb03377edd153ee498b4))
+* **espurify:** inline cloneProperty function ([f2c240d](https://github.com/twada/espurify/commit/f2c240de92d1bd5d4235c91772ad6bd51d10afb8))
+* **espurify:** optimize cloneArray ([2f5bcc5](https://github.com/twada/espurify/commit/2f5bcc58627c89a42d1d20de6838372aa18f0f80))
+* **espurify:** reduce number of isArray call ([8b6dbeb](https://github.com/twada/espurify/commit/8b6dbebf4af43a23abf148ac0d13748de276faab))
+* **espurify:** reduce number of whitelist lookup ([9c12dc8](https://github.com/twada/espurify/commit/9c12dc8112ebffbc189e61d9d7320a739c310d87))
+* **espurify:** skip hasOwnProperty checking on plain object ([4814a49](https://github.com/twada/espurify/commit/4814a491bcbfb61fc52d0ff40144e12e61d410d4))
+* **espurify:** tiny optimization using object-assign ponyfill ([a426386](https://github.com/twada/espurify/commit/a4263865809d9a9342590638ebbffa3d33b1d7e2))
+* use lastIndexOf since Node gets appended to seen array ([b2ba93f](https://github.com/twada/espurify/commit/b2ba93facde455a1d6d87f9ccb4415c5465d1d0a))
+* use Map to manage seen node ([0fe0a9b](https://github.com/twada/espurify/commit/0fe0a9bf0fbc148dda8927c5156a23a8b0299fba))
+
+
+### Miscellaneous Chores
+
+* drop support for prebuilt bundle and bower ([266670e](https://github.com/twada/espurify/commit/266670edb6249ec2316265bd1845515c1de5f344))
+
 ## [3.3.0](https://github.com/estools/espurify/compare/v3.2.0...v3.3.0) (2026-12-18)
 
 

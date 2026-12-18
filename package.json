@@ -1,6 +1,6 @@
 {
   "name": "espurify",
-  "version": "3.3.0",
+  "version": "4.0.0",
   "description": "Clone AST without extra properties",
   "keywords": [
     "ast",
